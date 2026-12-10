@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reservation Agreement | Her Midlife Movement</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#FAF6F0; --sand:#EFE6DA; --terracotta:#C4714A; --rust:#9B4E2A; --navy:#1B2A3B; --midnight:#1C1814; --body:#3D322C; --muted:#6B5F56; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--cream); color:var(--body); font-family:'DM Sans',sans-serif; }
+  nav { position:fixed; top:0; width:100%; z-index:100; padding:1.2rem 3rem; display:flex; justify-content:space-between; align-items:center; background:rgba(250,246,240,0.96); backdrop-filter:blur(10px); border-bottom:1px solid rgba(27,42,59,0.1); }
+  .nav-logo { font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--navy); text-decoration:none; letter-spacing:0.04em; }
+  .nav-logo span { color:var(--terracotta); }
+  .nav-back { font-size:0.78rem; letter-spacing:0.1em; color:var(--muted); text-decoration:none; }
+  .nav-back:hover { color:var(--terracotta); }
+  .wrap { max-width:680px; margin:0 auto; padding:8.5rem 2rem 5rem; }
+  .eyebrow { font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--terracotta); display:block; margin-bottom:1rem; }
+  h1 { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(2.2rem,5vw,3.3rem); color:var(--navy); line-height:1.12; margin-bottom:1rem; }
+  h1 em { font-style:italic; color:var(--terracotta); }
+  .lead { font-size:1rem; line-height:1.8; color:var(--muted); margin-bottom:2.5rem; }
+  .steps { display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:2.5rem; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; }
+  .steps span { padding:0.4rem 0.9rem; border:1px solid rgba(196,113,74,0.3); color:var(--muted); }
+  .steps span.on { background:var(--terracotta); border-color:var(--terracotta); color:#fff; }
+  .field { margin-bottom:1.3rem; }
+  label.l, .legend { display:block; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--navy); margin-bottom:0.45rem; }
+  .req { color:var(--terracotta); }
+  input[type=text], input[type=email], input[type=tel], input[type=date], select, textarea {
+    width:100%; background:#fff; border:1px solid rgba(27,42,59,0.18); padding:0.85rem 1rem;
+    font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--body); outline:none; transition:border-color .3s; border-radius:0;
+  }
+  input:focus, select:focus, textarea:focus { border-color:var(--terracotta); }
+  textarea { min-height:90px; resize:vertical; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .radio-group { display:flex; gap:1rem; flex-wrap:wrap; }
+  .radio-group label { display:flex; align-items:center; gap:0.6rem; background:#fff; border:1px solid rgba(27,42,59,0.18); padding:0.85rem 1.2rem; cursor:pointer; font-size:0.95rem; flex:1; min-width:140px; }
+  .radio-group input { accent-color:var(--terracotta); width:17px; height:17px; }
+  .ack { background:var(--sand); padding:1.6rem; margin:2rem 0 1.5rem; }
+  .ack h2 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:1.5rem; color:var(--navy); margin-bottom:1.1rem; }
+  .check { display:flex; gap:0.8rem; align-items:flex-start; margin-bottom:1rem; font-size:0.92rem; line-height:1.65; cursor:pointer; }
+  .check input { margin-top:0.3rem; width:17px; height:17px; accent-color:var(--terracotta); flex-shrink:0; }
+  .check a { color:var(--terracotta); }
+  .sig-note { font-size:0.8rem; color:var(--muted); line-height:1.7; margin-top:0.6rem; }
+  .submit { width:100%; background:var(--terracotta); color:#fff; border:none; padding:1.15rem; font-family:'DM Sans',sans-serif; font-size:0.85rem; letter-spacing:0.16em; text-transform:uppercase; cursor:pointer; margin-top:1.5rem; transition:background .3s; }
+  .submit:hover { background:var(--rust); }
+  .submit:disabled { opacity:.6; cursor:default; }
+  .err { color:#9B2C2C; font-size:0.85rem; margin-top:1rem; display:none; }
+  .done { display:none; text-align:center; padding:2rem 0; }
+  .done h2 { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:2.4rem; color:var(--navy); margin-bottom:1rem; }
+  .done h2 em { font-style:italic; color:var(--terracotta); }
+  .done p { line-height:1.85; color:var(--muted); margin-bottom:1rem; }
+  .btn { display:inline-block; background:var(--terracotta); color:#fff; text-decoration:none; font-size:0.85rem; letter-spacing:0.16em; text-transform:uppercase; padding:1.1rem 2.6rem; margin-top:0.8rem; }
+  .next { display:none; background:var(--sand); padding:1.5rem; margin-top:1.5rem; text-align:left; }
+  footer { background:var(--midnight); padding:3rem 6rem; display:flex; justify-content:space-between; align-items:center; }
+  .footer-logo { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:#fff; }
+  .footer-logo span { color:var(--terracotta); }
+  .footer-links { display:flex; gap:2rem; flex-wrap:wrap; }
+  .footer-links a { font-size:0.78rem; color:rgba(255,255,255,0.5); text-decoration:none; }
+  .footer-links a:hover { color:#fff; }
+  @media (max-width:600px) { nav { padding:1rem 1.5rem; } .wrap { padding:7rem 1.5rem 3rem; } .row { grid-template-columns:1fr; } footer { flex-direction:column; gap:1.5rem; text-align:center; padding:2.5rem 1.5rem; } .footer-links { justify-content:center; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Her Midlife <span>Movement</span></a>
+  <a href="index.html" class="nav-back">← Back to moreinmidlife.com</a>
+</nav>
+
+<main class="wrap">
+  <div id="formArea">
+    <span class="eyebrow">Her Midlife Movement</span>
+    <h1>Retreat Reservation &amp; <em>Payment Agreement</em></h1>
+    <p class="lead">Complete this agreement to begin your reservation. Once you submit it, you'll be shown the next step for your deposit. Your spot is confirmed when we receive both your deposit and this completed agreement.</p>
+    <div class="steps"><span class="on">1 · Agreement</span><span>2 · Deposit</span><span>3 · Confirmed</span></div>
+
+    <form id="resForm" novalidate>
+      <div class="field">
+        <label class="l" for="fullname">Full legal name <span class="req">*</span></label>
+        <input type="text" id="fullname" name="Full legal name" autocomplete="name" required>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="l" for="email">Email address <span class="req">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label class="l" for="phone">Phone number <span class="req">*</span></label>
+          <input type="tel" id="phone" name="Phone" autocomplete="tel" required>
+        </div>
+      </div>
+      <div class="field">
+        <label class="l" for="retreat">Retreat <span class="req">*</span></label>
+        <select id="retreat" name="Retreat" required>
+          <option value="mv">Savor the Season — Martha's Vineyard (June 17–21, 2027)</option>
+          <option value="db">Desert Bloom: Becoming — Scottsdale, Arizona (October 14–18, 2027)</option>
+          <option value="dxb">Dubai: Bold &amp; Free — Dubai, UAE (March 18–25, 2028)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="l" for="accom">Accommodation preference</label>
+        <select id="accom" name="Accommodation preference">
+          <option>No preference</option>
+          <option>I have a roommate request (note below)</option>
+          <option>I have an accessibility or sleeping need (note below)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="l" for="notes">Roommate or accommodation notes <span style="text-transform:none; letter-spacing:0; color:var(--muted);">(optional)</span></label>
+        <textarea id="notes" name="Notes"></textarea>
+      </div>
+      <div class="field">
+        <span class="legend">Preferred payment method <span class="req">*</span></span>
+        <div class="radio-group">
+          <label><input type="radio" name="Preferred payment method" value="Zelle" required> Zelle</label>
+          <label><input type="radio" name="Preferred payment method" value="Cash App"> Cash App</label>
+          <label><input type="radio" name="Preferred payment method" value="Credit card"> Credit card</label>
+        </div>
+      </div>
+
+      <div class="ack">
+        <h2>Participant acknowledgment</h2>
+        <label class="check"><input type="checkbox" name="Payment agreement" value="Agreed" required><span>I understand that my reservation deposit is non-refundable and agree to the established payment schedule.</span></label>
+        <label class="check"><input type="checkbox" name="Cancellation policy acknowledgment" value="Agreed" required><span>I have read, understand and agree to the Her Midlife Movement <a href="terms.html" target="_blank">Cancellation &amp; Refund Policy</a>.</span></label>
+        <label class="check"><input type="checkbox" name="Travel insurance acknowledgment" value="Agreed" required><span>I understand that travel insurance is strongly recommended and that personal emergencies do not guarantee a refund.</span></label>
+      </div>
+
+      <div class="field">
+        <label class="l" for="sig">Electronic signature — type your full name <span class="req">*</span></label>
+        <input type="text" id="sig" name="Electronic signature" required>
+        <p class="sig-note">By typing my name, I acknowledge and agree to the reservation terms.</p>
+      </div>
+      <div class="field">
+        <label class="l" for="date">Date <span class="req">*</span></label>
+        <input type="date" id="date" name="Date" required>
+      </div>
+
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+      <button type="submit" class="submit" id="submitBtn">Submit Reservation Agreement</button>
+      <p class="err" id="err"></p>
+    </form>
+  </div>
+
+  <div class="done" id="done">
+    <span class="eyebrow">Step 1 complete</span>
+    <h2>Thank you, <em id="firstName">sister</em>.</h2>
+    <p>Your reservation agreement has been received. A copy has been sent to Davania.</p>
+    <div class="next" id="nextCard">
+      <p style="margin-bottom:0.4rem; color:var(--navy);"><strong id="nextTitle">Next: your deposit</strong></p>
+      <p id="nextText" style="margin-bottom:0;"></p>
+      <div id="nextBtn"></div>
+    </div>
+    <p style="font-size:0.85rem; margin-top:1.5rem;">Questions? Email <a href="mailto:hermidlifemovement@icloud.com" style="color:var(--terracotta);">hermidlifemovement@icloud.com</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">Her Midlife <span>Movement</span></div>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="martha-vineyard.html">Martha's Vineyard 2027</a>
+    <a href="terms.html">Cancellation &amp; Refund Policy</a>
+    <a href="mailto:hermidlifemovement@icloud.com">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Formspree endpoint. To use a separate form named
+  // "HMM – Retreat Reservation & Payment Agreement", create it in Formspree
+  // and replace the ID at the end of this URL.
+  const FORM_URL = 'https://formspree.io/f/xljnglan';
+  const RETREATS = {
+    mv:  { name: "Savor the Season — Martha's Vineyard (June 17–21, 2027)", deposit: '$350', link: 'https://square.link/u/vEoNoD8o' },
+    db:  { name: 'Desert Bloom: Becoming — Scottsdale, Arizona (October 14–18, 2027)', deposit: null, link: null },
+    dxb: { name: 'Dubai: Bold & Free — Dubai, UAE (March 18–25, 2028)', deposit: null, link: null }
+  };
+  // Optional: link to reservation.html?retreat=mv, ?retreat=db or ?retreat=dxb to preselect
+  const q = new URLSearchParams(location.search).get('retreat');
+  if (q && RETREATS[q]) document.getElementById('retreat').value = q;
+
+  const d = new Date();
+  document.getElementById('date').value = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+
+  document.getElementById('resForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target, err = document.getElementById('err'), btn = document.getElementById('submitBtn');
+    err.style.display = 'none';
+    const pay = f.querySelector('input[name="Preferred payment method"]:checked');
+    const need = [f.fullname.value.trim(), f.email.value.trim(), f.phone.value.trim(), f.sig.value.trim(), f.date.value];
+    const boxes = [...f.querySelectorAll('.ack input[type=checkbox]')];
+    if (need.some(v => !v) || !pay || !boxes.every(b => b.checked)) {
+      err.textContent = 'Please complete every required field, choose a payment method, and check all three acknowledgments.';
+      err.style.display = 'block'; return;
+    }
+    btn.disabled = true; btn.textContent = 'Submitting…';
+    const data = {
+      _subject: 'HMM – Retreat Reservation & Payment Agreement — ' + f.fullname.value.trim(),
+      'Form': 'HMM – Retreat Reservation & Payment Agreement',
+      'Full legal name': f.fullname.value.trim(),
+      'email': f.email.value.trim(),
+      'Phone': f.phone.value.trim(),
+      'Retreat': RETREATS[f.retreat.value].name,
+      'Accommodation preference': f.accom.value,
+      'Notes': f.notes.value.trim() || '—',
+      'Preferred payment method': pay.value,
+      'Payment agreement': 'Agreed',
+      'Cancellation policy acknowledgment': 'Agreed',
+      'Travel insurance acknowledgment': 'Agreed',
+      'Electronic signature': f.sig.value.trim(),
+      'Date': f.date.value
+    };
+    try {
+      const res = await fetch(FORM_URL, { method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body: JSON.stringify(data) });
+      if (!res.ok) throw new Error();
+      document.getElementById('formArea').style.display = 'none';
+      document.getElementById('firstName').textContent = f.fullname.value.trim().split(' ')[0];
+      const card = document.getElementById('nextCard'); card.style.display = 'block';
+      const r = RETREATS[f.retreat.value];
+      if (r.link) {
+        document.getElementById('nextTitle').textContent = 'Next: your ' + r.deposit + ' deposit';
+        if (pay.value === 'Credit card') {
+          document.getElementById('nextText').textContent = 'Use the secure button below to pay your ' + r.deposit + ' deposit by card. Your spot is confirmed once the deposit is received.';
+          document.getElementById('nextBtn').innerHTML = '<a class="btn" href="' + r.link + '" target="_blank">Pay ' + r.deposit + ' Deposit →</a>';
+        } else {
+          document.getElementById('nextText').textContent = 'You chose ' + pay.value + '. Davania will email you the ' + pay.value + ' details for your ' + r.deposit + ' deposit. Your spot is confirmed once the deposit is received.';
+        }
+      } else {
+        document.getElementById('nextTitle').textContent = 'Next: deposit details';
+        document.getElementById('nextText').textContent = 'Davania will email you the deposit details and payment instructions for ' + r.name.split(' (')[0] + '. Your spot is confirmed once the deposit is received.';
+      }
+      document.getElementById('done').style.display = 'block';
+      window.scrollTo({top:0, behavior:'smooth'});
+    } catch (x) {
+      btn.disabled = false; btn.textContent = 'Submit Reservation Agreement';
+      err.textContent = 'Something went wrong. Please try again or email hermidlifemovement@icloud.com.';
+      err.style.display = 'block';
+    }
+  });
+</script>
+</body>
+</html>
