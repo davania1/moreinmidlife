@@ -1983,11 +1983,21 @@
   // Slideshow
   const slides = document.querySelectorAll('.hero-slideshow .slide');
   let currentSlide = 0;
-  setInterval(() => {
+  const FIRST_SLIDE_SECONDS = 6; // first photo, counted after it loads
+  const SLIDE_SECONDS = 4;       // every other photo
+  function nextSlide() {
     slides[currentSlide].classList.remove('active');
     currentSlide = (currentSlide + 1) % slides.length;
     slides[currentSlide].classList.add('active');
-  }, 4000);
+    setTimeout(nextSlide, SLIDE_SECONDS * 1000);
+  }
+  // Start the clock only after the first photo has loaded, so it gets its full time on screen
+  (function startSlides() {
+    const first = slides[0];
+    let started = false;
+    const go = () => { if (!started) { started = true; setTimeout(nextSlide, FIRST_SLIDE_SECONDS * 1000); } };
+    if (first.complete) { go(); } else { first.addEventListener('load', go); first.addEventListener('error', go); setTimeout(go, 8000); }
+  })();
 
   function toggleMenu() {
     const menu = document.getElementById('mobileMenu');
